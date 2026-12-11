@@ -10,7 +10,7 @@ Homebrew tap for [kbox](https://github.com/seclerp/kbox), a desktop workbench fo
 brew install seclerp/tap/kbox
 ```
 
-Homebrew installs Java 21 (`openjdk@21`) automatically. Node.js (on `PATH`, or via `KBOX_NODE`) is needed only to run generated JavaScript.
+No JVM is installed silently: kbox reuses an existing Java 21 (`JAVA_HOME`, Homebrew's `openjdk@21`, `java` on `PATH`, or `/usr/libexec/java_home -v 21`) and suggests `brew install openjdk@21` when none is found. Node.js is optional — install it (`brew install node`) only to run generated JavaScript.
 
 ## Maintenance
 
