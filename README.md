@@ -14,13 +14,13 @@ No JVM is installed silently: kbox reuses an existing Java 21 (`JAVA_HOME`, Home
 
 ## Maintenance
 
-Bump the formula to a released kbox tag:
+The kbox release workflow bumps the formula automatically on every `vX.Y.Z` tag. To bump manually:
 
 ```
-scripts/bump.sh vX.Y.Z
+GITHUB_TOKEN=<token> scripts/bump.sh vX.Y.Z
 ```
 
-The script downloads the macOS release archives, computes their sha256 checksums, and updates `Formula/kbox.rb`. Commit and push the result.
+The script downloads the macOS release archives, computes their sha256 checksums, and updates `Formula/kbox.rb`. Commit and push the result. `GITHUB_TOKEN` (any token that can read kbox releases) is required while kbox is private.
 
 ## Documentation
 

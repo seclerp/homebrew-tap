@@ -5,6 +5,12 @@
 # given tag, computes their sha256 checksums, and rewrites the version in the
 # formula URLs plus the checksums.
 #
+# Set GITHUB_TOKEN when kbox or its releases are not publicly readable. The
+# source tarball must come from the archive URL below: the api.github.com
+# tarball of the same tag is not byte-identical, and the formula's sha256 must
+# match the URL Homebrew fetches. Release assets with a token must go through
+# the API (gh): github.com refuses token auth on /releases/download URLs.
+#
 # Usage: scripts/bump.sh vX.Y.Z
 set -euo pipefail
 
@@ -28,13 +34,27 @@ src_sha=""
 arm_sha=""
 intel_sha=""
 
-curl -fL --retry 3 -o "${tmp}/src.tar.gz" "https://github.com/${repo}/archive/refs/tags/${tag}.tar.gz"
+fetch() {
+  # fetch URL DEST
+  local url="$1" dest="$2"
+  local args=(-fL --retry 3 -o "${dest}")
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    args+=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+  fi
+  curl "${args[@]}" "${url}"
+}
+
+fetch "https://github.com/${repo}/archive/refs/tags/${tag}.tar.gz" "${tmp}/src.tar.gz"
 src_sha="$(shasum -a 256 "${tmp}/src.tar.gz" | cut -d' ' -f1)"
 
 for arch in aarch64-apple-darwin x86_64-apple-darwin
 do
   asset="kbox-${tag}-${arch}.zip"
-  curl -fL --retry 3 -o "${tmp}/${asset}" "https://github.com/${repo}/releases/download/${tag}/${asset}"
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    GH_TOKEN="${GITHUB_TOKEN}" gh release download "${tag}" -R "${repo}" -D "${tmp}" -p "${asset}" --clobber
+  else
+    fetch "https://github.com/${repo}/releases/download/${tag}/${asset}" "${tmp}/${asset}"
+  fi
   sha="$(shasum -a 256 "${tmp}/${asset}" | cut -d' ' -f1)"
   case "${arch}" in
     aarch64-apple-darwin) arm_sha="${sha}" ;;
