@@ -34,11 +34,13 @@ src_sha=""
 arm_sha=""
 intel_sha=""
 
-fetch() {
+fetch()
+{
   # fetch URL DEST
   local url="$1" dest="$2"
   local args=(-fL --retry 3 -o "${dest}")
-  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+  if [[ -n "${GITHUB_TOKEN:-}" ]]
+  then
     args+=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
   fi
   curl "${args[@]}" "${url}"
@@ -50,7 +52,8 @@ src_sha="$(shasum -a 256 "${tmp}/src.tar.gz" | cut -d' ' -f1)"
 for arch in aarch64-apple-darwin x86_64-apple-darwin
 do
   asset="kbox-${tag}-${arch}.zip"
-  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+  if [[ -n "${GITHUB_TOKEN:-}" ]]
+  then
     GH_TOKEN="${GITHUB_TOKEN}" gh release download "${tag}" -R "${repo}" -D "${tmp}" -p "${asset}" --clobber
   else
     fetch "https://github.com/${repo}/releases/download/${tag}/${asset}" "${tmp}/${asset}"
