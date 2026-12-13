@@ -3,7 +3,7 @@ class Kbox < Formula
   homepage "https://github.com/seclerp/kbox"
   url "https://github.com/seclerp/kbox/archive/refs/tags/v0.1.0.tar.gz"
   # Source-fallback sha256 (see comment below); filled in by scripts/bump.sh
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "0c711082a8d7e023a0cc6c2478cdda2ed9e861f4a4514d282c4a1dd33c49a121"
   license "MIT"
   depends_on :macos
 
@@ -15,12 +15,12 @@ class Kbox < Formula
     on_arm do
       url "https://github.com/seclerp/kbox/releases/download/v0.1.0/kbox-v0.1.0-aarch64-apple-darwin.zip"
       # sha256 filled in by scripts/bump.sh at the first release
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "bc24a8105e18db6ef6e54e845e1e0e6720d7b73587336cc030f59b86abcf6ff1"
     end
     on_intel do
       url "https://github.com/seclerp/kbox/releases/download/v0.1.0/kbox-v0.1.0-x86_64-apple-darwin.zip"
       # sha256 filled in by scripts/bump.sh at the first release
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "6fe0dbf79e6bf36fe2f1fa84aeb839052a7724ff9a75ec3f749e43f8c5e49dca"
     end
   end
 
