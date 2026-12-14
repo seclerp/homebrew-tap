@@ -26,15 +26,17 @@ class Kbox < Formula
 
   def install
     # The release archive contains a macOS app bundle: the CLI binary under
-    # Contents/MacOS and the Kotlin session-runner distribution under
-    # Contents/Resources. kbox.app is the archive's only top-level entry, so
-    # Homebrew stages from inside it and these paths start at Contents/.
-    # kbox resolves the runner relative to its own executable
-    # (<exe_dir>/session-runner/bin), which this layout satisfies.
-    libexec.install "Contents/MacOS/kbox"
-    libexec.install "Contents/Resources/session-runner"
-    chmod 0755, libexec/"kbox"
-    chmod 0755, libexec/"session-runner/bin/kbox-session-runner"
+    # Contents/MacOS, and the Kotlin session-runner distribution and the app
+    # icon under Contents/Resources. kbox.app is the archive's only top-level
+    # entry, so Homebrew stages from inside it; rebuild the bundle under
+    # libexec. macOS reads the Dock icon from the bundle's Info.plist and
+    # Resources/kbox.icns, so the whole bundle is kept. kbox resolves the
+    # runner relative to its own executable
+    # (<exe_dir>/../Resources/session-runner/bin), which this layout satisfies.
+    app = libexec/"kbox.app"
+    app.install "Contents"
+    chmod 0755, app/"Contents/MacOS/kbox"
+    chmod 0755, app/"Contents/Resources/session-runner/bin/kbox-session-runner"
 
     # Java 21 is deliberately not a hard dependency: most kbox users already
     # have a JVM, and Homebrew has no way to prompt for optional dependencies.
@@ -60,7 +62,7 @@ class Kbox < Formula
         echo "warning: install one with: brew install openjdk@21" >&2
       fi
 
-      exec "#{libexec}/kbox" "$@"
+      exec "#{app}/Contents/MacOS/kbox" "$@"
     EOS
     chmod 0755, bin/"kbox"
   end
@@ -85,5 +87,6 @@ class Kbox < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/kbox --version")
+    assert_path_exists libexec/"kbox.app/Contents/Resources/kbox.icns"
   end
 end
