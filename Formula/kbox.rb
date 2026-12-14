@@ -27,10 +27,12 @@ class Kbox < Formula
   def install
     # The release archive contains a macOS app bundle: the CLI binary under
     # Contents/MacOS and the Kotlin session-runner distribution under
-    # Contents/Resources. kbox resolves the runner relative to its own
-    # executable (<exe_dir>/session-runner/bin), which this layout satisfies.
-    libexec.install "kbox.app/Contents/MacOS/kbox"
-    libexec.install "kbox.app/Contents/Resources/session-runner"
+    # Contents/Resources. kbox.app is the archive's only top-level entry, so
+    # Homebrew stages from inside it and these paths start at Contents/.
+    # kbox resolves the runner relative to its own executable
+    # (<exe_dir>/session-runner/bin), which this layout satisfies.
+    libexec.install "Contents/MacOS/kbox"
+    libexec.install "Contents/Resources/session-runner"
     chmod 0755, libexec/"kbox"
     chmod 0755, libexec/"session-runner/bin/kbox-session-runner"
 
