@@ -1,9 +1,9 @@
 class Kbox < Formula
   desc "Desktop workbench for Kotlin compiler development"
   homepage "https://github.com/seclerp/kbox"
-  url "https://github.com/seclerp/kbox/archive/refs/tags/v0.2.0.tar.gz"
+  url "https://github.com/seclerp/kbox/archive/refs/tags/v0.3.0.tar.gz"
   # Source-fallback sha256 (see comment below); filled in by scripts/bump.sh
-  sha256 "a100c1d439f355ae4cd43ec9c310a3351a1a675bad1edde1d7dcb0b193eb88c4"
+  sha256 "8153b71ed16ba0df3332a090282bbfbc6ae412b04b2d1b5270e8955d6d9c8b5e"
   license "MIT"
   depends_on :macos
 
@@ -13,14 +13,14 @@ class Kbox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/seclerp/kbox/releases/download/v0.2.0/kbox-v0.2.0-aarch64-apple-darwin.zip"
+      url "https://github.com/seclerp/kbox/releases/download/v0.3.0/kbox-v0.3.0-aarch64-apple-darwin.zip"
       # sha256 filled in by scripts/bump.sh at the first release
-      sha256 "552e9347dfa23564df86a2ca2edb77b111d109b3673811f68c5fa2c9c7ca1607"
+      sha256 "83a25ce9300e31ce65a2c6d4277b4c01ca75311af3e09913ffe5b917447ef427"
     end
     on_intel do
-      url "https://github.com/seclerp/kbox/releases/download/v0.2.0/kbox-v0.2.0-x86_64-apple-darwin.zip"
+      url "https://github.com/seclerp/kbox/releases/download/v0.3.0/kbox-v0.3.0-x86_64-apple-darwin.zip"
       # sha256 filled in by scripts/bump.sh at the first release
-      sha256 "fba41baf0ac10ccad6aec8e111ca802f1a490d7d5af22689e7291be4d2d370e3"
+      sha256 "578fdd258a246c2db2e9ab5cf5270323b5f8aee5790e0fcb1d35fbe23005b4c9"
     end
   end
 
