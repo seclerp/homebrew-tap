@@ -42,7 +42,19 @@ class Kbox < Formula
     # have a JVM, and Homebrew has no way to prompt for optional dependencies.
     # The launcher below reuses an existing JVM when it can find one and only
     # suggests installing openjdk@21 when it cannot.
-    (bin/"kbox").write <<~EOS
+    write_launcher(app, "kbox")
+
+    # The MCP server for AI agents. Releases up to 0.3.0 don't contain it.
+    return unless (app/"Contents/MacOS/kbox-mcp").exist?
+
+    chmod 0755, app/"Contents/MacOS/kbox-mcp"
+    write_launcher(app, "kbox-mcp")
+  end
+
+  # Writes bin/<name>, which starts the bundle's <name> binary. Hints go to
+  # stderr: the stdout of kbox-mcp carries the MCP protocol.
+  def write_launcher(app, name)
+    (bin/name).write <<~EOS
       #!/bin/bash
       # kbox launcher: point the session runner at a Java 21+ JVM when the
       # user has one, and hint how to get one when they do not.
@@ -62,9 +74,9 @@ class Kbox < Formula
         echo "warning: install one with: brew install openjdk@21" >&2
       fi
 
-      exec "#{app}/Contents/MacOS/kbox" "$@"
+      exec "#{app}/Contents/MacOS/#{name}" "$@"
     EOS
-    chmod 0755, bin/"kbox"
+    chmod 0755, bin/name
   end
 
   def caveats
@@ -87,6 +99,7 @@ class Kbox < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/kbox --version")
+    assert_match version.to_s, shell_output("#{bin}/kbox-mcp --version") if (bin/"kbox-mcp").exist?
     assert_path_exists libexec/"kbox.app/Contents/Resources/kbox.icns"
   end
 end
